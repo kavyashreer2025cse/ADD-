@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Laptop Compare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6">
+
+<h2 class="text-xl font-bold mb-3">Laptop Comparison</h2>
+
+<select id="l1" class="border p-1">
+  <option>Select Laptop</option>
+  <option value="Dell,i5,8GB,512GB SSD,$600">Dell (i5, 8GB, 512GB SSD)</option>
+  <option value="HP,i7,16GB,1TB SSD,$750">HP (i7, 16GB, 1TB SSD)</option>
+  <option value="Lenovo,Ryzen 5,8GB,512GB SSD,$680">Lenovo (Ryzen 5, 8GB, 512GB SSD)</option>
+  <option value="MacBook Air,M1,8GB,256GB SSD,$999">MacBook Air (M1, 8GB, 256GB SSD)</option>
+</select>
+
+<select id="l2" class="border p-1 ml-2">
+  <option>Select Laptop</option>
+  <option value="Dell,i5,8GB,512GB SSD,$600">Dell (i5, 8GB, 512GB SSD)</option>
+  <option value="HP,i7,16GB,1TB SSD,$750">HP (i7, 16GB, 1TB SSD)</option>
+  <option value="Lenovo,Ryzen 5,8GB,512GB SSD,$680">Lenovo (Ryzen 5, 8GB, 512GB SSD)</option>
+  <option value="MacBook Air,M1,8GB,256GB SSD,$999">MacBook Air (M1, 8GB, 256GB SSD)</option>
+</select>
+
+<button onclick="compare()" class="bg-blue-600 text-white px-3 py-1 ml-2 rounded">Compare</button>
+
+<div id="result" class="mt-4"></div>
+
+<script>
+function compare() {
+  if (l1.value === "Select Laptop" || l2.value === "Select Laptop" || l1.value === l2.value)
+    return alert("Choose 2 different laptops!");
+
+  let A = l1.value.split(","), B = l2.value.split(",");
+
+  result.innerHTML = `
+  <table class="border border-gray-700">
+    <tr><th class="border p-1">Spec</th><th class="border p-1">${A[0]}</th><th class="border p-1">${B[0]}</th></tr>
+    <tr><td class="border p-1">Processor</td><td class="border p-1">${A[1]}</td><td class="border p-1">${B[1]}</td></tr>
+    <tr><td class="border p-1">RAM</td><td class="border p-1">${A[2]}</td><td class="border p-1">${B[2]}</td></tr>
+    <tr><td class="border p-1">Storage</td><td class="border p-1">${A[3]}</td><td class="border p-1">${B[3]}</td></tr>
+    <tr><td class="border p-1">Price</td><td class="border p-1">${A[4]}</td><td class="border p-1">${B[4]}</td></tr>
+  </table>`;
+}
+</script>
+
+</body>
+</html>
